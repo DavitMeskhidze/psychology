@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ფსიქოლოგიის გამოცდის სიმულატორი</title>
+<meta name="description" content="ფსიქოლოგიის პრაქტიკული საგამოცდო სიმულატორი — 502 კითხვის ბაზიდან 30 შემთხვევითი კითხვა ყოველ მცდელობაზე.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-field" aria-hidden="true"></div>
+
+<div id="app">
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="screen-start" class="screen" aria-labelledby="start-heading">
+    <div class="start-card">
+      <p class="eyebrow">პრაქტიკული გამოცდის სიმულატორი</p>
+      <h1 id="start-heading">ფსიქოლოგიის<br>გამოცდა</h1>
+      <p class="start-lede">
+        გაიარეთ 30 შემთხვევით შერჩეული კითხვა ფსიქოლოგიის 502 კითხვისგან შემდგარი
+        საგამოცდო ბანკიდან. კითხვებისა და პასუხების თანმიმდევრობა იცვლება ყოველი
+        მცდელობისას — ორი ერთნაირი გამოცდა არ არსებობს.
+      </p>
+
+      <div class="stat-row" role="list">
+        <div class="stat-chip" role="listitem">
+          <span class="stat-num">502</span>
+          <span class="stat-label">კითხვა ბანკში</span>
+        </div>
+        <div class="stat-chip" role="listitem">
+          <span class="stat-num">30</span>
+          <span class="stat-label">კითხვა გამოცდაში</span>
+        </div>
+        <div class="stat-chip" role="listitem">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">განმეორებითი მცდელობა</span>
+        </div>
+      </div>
+
+      <button type="button" id="btn-start" class="btn btn-primary btn-large">
+        გამოცდის დაწყება
+        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <p class="start-foot">
+        ერთჯერადი და მრავალარჩევანიანი კითხვები &middot; ავტომატური შეფასება &middot;
+        დეტალური მიმოხილვა გამოცდის შემდეგ
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ EXAM SCREEN ============ -->
+  <section id="screen-exam" class="screen screen--hidden" aria-labelledby="exam-question-heading">
+
+    <header class="exam-header">
+      <div class="exam-header-top">
+        <button type="button" id="btn-exit" class="link-btn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M8.5 2.5L3 7L8.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          გამოცდიდან გასვლა
+        </button>
+        <div class="brand-mark">ფსიქოლოგია</div>
+        <div class="timer" role="timer" aria-label="გასული დრო">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <circle cx="7.5" cy="7.5" r="6.25" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M7.5 4V7.5L10 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="timer-display">00:00</span>
+        </div>
+      </div>
+
+      <div class="progress-meta">
+        <span id="question-counter">კითხვა 1 / 30</span>
+        <span id="progress-percent">პროგრესი: 0%</span>
+      </div>
+
+      <div class="synapse-trail-wrap">
+        <div id="synapse-trail" class="synapse-trail" role="tablist" aria-label="კითხვების ნავიგაცია"></div>
+      </div>
+    </header>
+
+    <main class="exam-main">
+      <div class="question-card" id="question-card">
+        <div class="question-top">
+          <span class="question-id" id="question-id-badge">01</span>
+          <span class="type-pill" id="type-pill">ერთი სწორი პასუხი</span>
+        </div>
+        <h2 id="exam-question-heading" class="question-text" tabindex="-1"></h2>
+        <fieldset id="options-fieldset" class="options-fieldset">
+          <legend class="sr-only" id="options-legend">აირჩიეთ პასუხი</legend>
+          <div id="options-list" class="options-list"></div>
+        </fieldset>
+      </div>
+    </main>
+
+    <footer class="exam-footer">
+      <button type="button" id="btn-prev" class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M9.5 3L4.5 8L9.5 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        წინა
+      </button>
+      <button type="button" id="btn-next" class="btn btn-primary">
+        შემდეგი
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M6.5 3L11.5 8L6.5 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button type="button" id="btn-submit" class="btn btn-accent screen--hidden">
+        გამოცდის დასრულება
+      </button>
+    </footer>
+  </section>
+
+  <!-- ============ RESULTS + REVIEW SCREEN ============ -->
+  <section id="screen-results" class="screen screen--hidden" aria-labelledby="results-heading">
+    <div class="results-wrap">
+
+      <div class="results-card" role="status" aria-live="polite">
+        <p class="eyebrow">გამოცდა დასრულდა</p>
+        <h2 id="results-heading">თქვენი შედეგი</h2>
+
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+            <circle class="ring-track" cx="80" cy="80" r="70" fill="none" stroke-width="10"/>
+            <circle id="ring-fill" class="ring-fill" cx="80" cy="80" r="70" fill="none" stroke-width="10"
+                    stroke-linecap="round" transform="rotate(-90 80 80)"/>
+          </svg>
+          <div class="score-ring-inner">
+            <span id="score-fraction">0/30</span>
+            <span id="score-percent">0%</span>
+          </div>
+        </div>
+
+        <div class="results-stats">
+          <div class="result-stat">
+            <span class="result-stat-num correct-text" id="stat-correct">0</span>
+            <span class="result-stat-label">სწორი პასუხი</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-num incorrect-text" id="stat-incorrect">0</span>
+            <span class="result-stat-label">არასწორი პასუხი</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-num" id="stat-time">00:00</span>
+            <span class="result-stat-label">დახარჯული დრო</span>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" id="btn-retake" class="btn btn-primary btn-large">
+            ხელახლა ჩაბარება
+          </button>
+          <button type="button" id="btn-home" class="btn btn-ghost">
+            მთავარ გვერდზე დაბრუნება
+          </button>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <h3 class="review-heading">პასუხების მიმოხილვა</h3>
+        <p class="review-sub">თითოეული კითხვისთვის ნაჩვენებია თქვენი პასუხი და სწორი პასუხი.</p>
+        <div id="review-list" class="review-list"></div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
